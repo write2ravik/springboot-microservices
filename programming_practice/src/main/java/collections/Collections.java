@@ -8,7 +8,7 @@ public class Collections {
     var table = new Hashtable<>();
     table.put("1", "a");
     table.put("2", "b");
-    table.put("3", null);
+    //table.put("3", null);
 
     System.out.println(table);
   }
