@@ -13,7 +13,11 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 
@@ -43,6 +47,7 @@ public class CrewClientConfig {
         factory.setReadTimeout(props.readTimeout());
         return builder.baseUrl(props.baseUrl())      // http://crew-service
                 .requestFactory(factory)
+                .requestInterceptor(relayUserToken())
                 .build();
     }
 
@@ -77,5 +82,18 @@ public class CrewClientConfig {
                 log.warn("Retry {} for crew-service after: {}", e.getNumberOfRetryAttempts(),
                         e.getLastThrowable().getMessage()));
         return retry;
+    }
+
+    /**
+     * Forwards the caller's JWT. Works only on the thread handling the user's HTTP request.
+     */
+    private static ClientHttpRequestInterceptor relayUserToken() {
+        return (request, body, execution) -> {
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            if (auth instanceof JwtAuthenticationToken jwtAuth) {
+                request.getHeaders().setBearerAuth(jwtAuth.getToken().getTokenValue());
+            }
+            return execution.execute(request, body);
+        };
     }
 }
