@@ -87,7 +87,7 @@ class FlightControllerTest {
     when(flightService.assignCrew(eq(1L), any()))
         .thenThrow(new ResourceAccessException("Connection refused"));
 
-    mockMvc.perform(post("/api/flights/1/crew")
+    mockMvc.perform(post("/api/flights/1/assign-crew")
             .contentType(MediaType.APPLICATION_JSON)
             .content("""
                             {"crewMemberId":7,"role":"CAPTAIN"}

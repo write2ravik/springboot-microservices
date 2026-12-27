@@ -2,8 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict TzcHzDrpXKk54GcPTMKjriRTzUHrSTVdde3hqckucxcLM0KAUpnyenMDgKXzhia
-
 -- Dumped from database version 17.12 (Debian 17.12-1.pgdg13+1)
 -- Dumped by pg_dump version 17.12 (Debian 17.12-1.pgdg13+1)
 
@@ -209,5 +207,4 @@ ALTER TABLE ONLY public.crew_assignments
 -- PostgreSQL database dump complete
 --
 
-\unrestrict TzcHzDrpXKk54GcPTMKjriRTzUHrSTVdde3hqckucxcLM0KAUpnyenMDgKXzhia
 
